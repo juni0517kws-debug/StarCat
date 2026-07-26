@@ -906,11 +906,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1363972424}
   - component: {fileID: 1363972423}
-  - component: {fileID: 1363972425}
   - component: {fileID: 1363972427}
   - component: {fileID: 1363972428}
   - component: {fileID: 1363972429}
   - component: {fileID: 1363972430}
+  - component: {fileID: 1363972431}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -992,24 +992,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1363972425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1363972421}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19e172d53add34a479cc52228df6e0cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthPoint
-  hp: 2
-  damage1: 1
-  invincibilityTime: 1
-  blinkInterval: 0.1
-  die: {fileID: 6149531433930053976, guid: 3a599eef5cf76604d9d213e4ab8e8cbd, type: 3}
-  gameOverPanel: {fileID: 1845125779}
 --- !u!50 &1363972427
 Rigidbody2D:
   serializedVersion: 5
@@ -1093,7 +1075,7 @@ Animator:
   m_GameObject: {fileID: 1363972421}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 892612653a204bd46a0eb873cdb3c363, type: 2}
+  m_Controller: {fileID: 9100000, guid: 492beb0393704f14e94ac5d9ad2316c9, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1118,6 +1100,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stage2PlayerMove
   moveSpeed: 7
+  animator: {fileID: 0}
+--- !u!114 &1363972431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1363972421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19e172d53add34a479cc52228df6e0cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthPoint
+  hp: 3
+  damage1: 1
+  invincibilityTime: 1
+  blinkInterval: 0.1
+  die: {fileID: 0}
+  gameOverPanel: {fileID: 1845125779}
 --- !u!1 &1375267388
 GameObject:
   m_ObjectHideFlags: 0
@@ -1682,8 +1683,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2000210325}
-  - component: {fileID: 2000210324}
   - component: {fileID: 2000210326}
+  - component: {fileID: 2000210327}
   m_Layer: 0
   m_Name: EnemySpawner
   m_TagString: Untagged
@@ -1691,42 +1692,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2000210324
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000210323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0900575864d17c46b00c3d3c6e10f45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefabs:
-  - {fileID: 8727283295471710008, guid: 267fee6670d18fc459f529d5b2f1f0fe, type: 3}
-  - {fileID: 3532041934361635079, guid: 9b3e348059ac33745bbf867d7d1a08ac, type: 3}
-  - {fileID: 2141968173564125937, guid: 85808dc1308d9c649a91ad0ad0f64ac6, type: 3}
-  - {fileID: 6597308900846541911, guid: 70cdac982dd6e014b984e21ab9f9b5d0, type: 3}
-  spawnIntervals:
-  - 1.8
-  - 1.5
-  - 1.2
-  - 1
-  - 0.9
-  - 1
-  - 1.2
-  - 1.5
-  difficultyChangeTimes:
-  - 20
-  - 19
-  - 19
-  - 30
-  - 29
-  - 29
-  - 19
-  - 9
-  timer: 0
 --- !u!4 &2000210325
 Transform:
   m_ObjectHideFlags: 0
@@ -1761,6 +1726,42 @@ MonoBehaviour:
   spawnY: 6
   minX: -3
   maxX: 3
+--- !u!114 &2000210327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000210323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39f1b29a8f3116348bf043523ff1ab74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::stage2_EnemySpawner
+  enemyPrefabs:
+  - {fileID: 8969253978019262688, guid: 67a2ef1335178c545b030964000d5370, type: 3}
+  - {fileID: 8564889636203396045, guid: 1a6839aadf6ad8f469f646e2ccefeea6, type: 3}
+  - {fileID: 8969253978019262688, guid: 9645a8f68efede643baa4d1c4d74c334, type: 3}
+  - {fileID: 8969253978019262688, guid: 067457ce1b604544187b343ef06c26db, type: 3}
+  spawnIntervals:
+  - 1.8
+  - 1.5
+  - 1.2
+  - 1
+  - 0.9
+  - 1
+  - 1.2
+  - 1.5
+  difficultyChangeTimes:
+  - 20
+  - 19
+  - 19
+  - 30
+  - 29
+  - 29
+  - 19
+  - 9
+  timer: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

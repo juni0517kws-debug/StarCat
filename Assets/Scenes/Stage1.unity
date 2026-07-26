@@ -475,7 +475,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 000000005b7c12b0
+  m_ApplyToSortingLayers: 000000005b7c12b0f19c27e9
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1388,8 +1388,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -383279887
+  m_SortingLayer: 1
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6908515550188100729, guid: 7d706462f13b7c148956612d416b695f, type: 3}
@@ -2257,8 +2257,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefabs:
+  - {fileID: 3559802502432334757, guid: f33b5ab0d399b7a468eba4c755c59106, type: 3}
   - {fileID: 8727283295471710008, guid: 267fee6670d18fc459f529d5b2f1f0fe, type: 3}
-  - {fileID: 3532041934361635079, guid: 9b3e348059ac33745bbf867d7d1a08ac, type: 3}
   - {fileID: 2141968173564125937, guid: 85808dc1308d9c649a91ad0ad0f64ac6, type: 3}
   - {fileID: 6597308900846541911, guid: 70cdac982dd6e014b984e21ab9f9b5d0, type: 3}
   spawnIntervals:
