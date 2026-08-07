@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1010532952462783053}
   m_Layer: 0
   m_Name: bird_Enemy2
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
