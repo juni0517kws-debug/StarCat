@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4947441473906581579}
   - component: {fileID: 8118269895492941469}
   - component: {fileID: 2914321242476464860}
-  - component: {fileID: 407147494907071955}
+  - component: {fileID: -6839592564047376059}
   m_Layer: 0
   m_Name: bird_Enemy3
   m_TagString: Enemy
@@ -162,7 +162,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 9.63, y: 9.42}
   m_EdgeRadius: 0
---- !u!114 &407147494907071955
+--- !u!114 &-6839592564047376059
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

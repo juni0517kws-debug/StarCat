@@ -72,8 +72,8 @@ public class Berry : MonoBehaviour
             player.SendMessage("Die", SendMessageOptions.DontRequireReceiver);
         }
 
-        EnemySpawner[] spawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
-        foreach (EnemySpawner spawner in spawners)
+        EnemySpawnerStage2[] spawners = FindObjectsByType<EnemySpawnerStage2>(FindObjectsSortMode.None);
+        foreach (EnemySpawnerStage2 spawner in spawners)
         {
             spawner.GameOver();
         }

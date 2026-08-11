@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4947441473906581579}
   - component: {fileID: 8118269895492941469}
   - component: {fileID: 2914321242476464860}
-  - component: {fileID: -138441550020086932}
+  - component: {fileID: -5539466085169084055}
   m_Layer: 0
   m_Name: bird_Enemy4
   m_TagString: Enemy
@@ -162,7 +162,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 9.63, y: 9.42}
   m_EdgeRadius: 0
---- !u!114 &-138441550020086932
+--- !u!114 &-5539466085169084055
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8969253978019262688}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccfd836e3c5c27749acd3ad0f36695e0, type: 3}
+  m_Script: {fileID: 11500000, guid: 223d2fdf5d8cfaa43b4b8a3a4ab50843, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::stage1_fastFishEnemy
-  speed: 10
+  m_EditorClassIdentifier: Assembly-CSharp::stage2_bird
+  speed: 8

@@ -11,6 +11,7 @@ public class stage1_fastFishEnemy : MonoBehaviour
     {
         moveDirection = dir;
         isDirectionSet = true;
+
         if (dir.x > 0)
         {
             transform.localScale = new Vector3(-0.2941148f, 0.323864f, 1);
