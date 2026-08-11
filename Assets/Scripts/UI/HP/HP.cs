@@ -4,6 +4,10 @@ using UnityEngine.UI;
 
 public class HP : MonoBehaviour
 {
+    public Image damageImage;
+    public float damageEffectTime = 0.5f;
+    private Coroutine damageEffectCoroutine;
+
     [Header("스테이지 번호")]
     public int stagenumber = 1;
 
@@ -24,6 +28,10 @@ public class HP : MonoBehaviour
     public float shakesecond = 0.4f;
     public float shake = 12f;
 
+    [Header("HP 효과음")]
+    public AudioSource audioSource;
+    public AudioClip damageSound;
+
     private Sprite currentheart;
 
     private bool Damage = false; //지금 흔들리고 있는지 확인
@@ -32,21 +40,30 @@ public class HP : MonoBehaviour
     {
         SetStageHeart(); //스테이지 번호 보고 사용할 하트 정하기
 
-        currentHP = maxHP; 
+        currentHP = maxHP;
 
         UpdateHeart();
+
+        if (damageImage != null)
+        {
+            Color effectColor = damageImage.color;
+            effectColor.a = 0f;
+            damageImage.color = effectColor;
+
+            damageImage.raycastTarget = false;
+        }
     }
 
     void Update()
     {
-        // 테스트하려고 해둔것!!
-        // 숫자 1을 누르면 HP 1 감소
+        //테스트하려고 해둔것!!
+        //숫자 1을 누르면 HP 1 감소
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             TakeDamage(1);
         }
 
-        // 숫자 2를 누르면 HP 2 감소
+        //숫자 2를 누르면 HP 2 감소
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             TakeDamage(2);
@@ -58,7 +75,7 @@ public class HP : MonoBehaviour
         int stageIndex = stagenumber - 1;
 
         currentheart = heartsprites[stageIndex];
-        }
+    }
 
     public void TakeDamage(int damage)
     {
@@ -81,7 +98,54 @@ public class HP : MonoBehaviour
             currentHP = 0;
         }
 
+        if (audioSource != null && damageSound != null)
+        {
+            audioSource.PlayOneShot(damageSound);
+        }
+
+        ShowDamageEffect();
+
         StartCoroutine(DamageHeartRoutine(previousHP, currentHP));
+    }
+
+    void ShowDamageEffect()
+    {
+        if (damageEffectCoroutine != null)
+        {
+            StopCoroutine(damageEffectCoroutine);
+        }
+
+        damageEffectCoroutine = StartCoroutine(DamageEffectRoutine());
+    }
+
+    IEnumerator DamageEffectRoutine()
+    {
+        if (damageImage == null)
+        {
+            yield break;
+        }
+
+        Color effectColor = damageImage.color;
+
+        effectColor.a = 1f;
+        damageImage.color = effectColor;
+
+        float elapsedTime = 0f;
+
+        while (elapsedTime < damageEffectTime)
+        {
+            elapsedTime += Time.unscaledDeltaTime;
+
+            effectColor.a = 1f - (elapsedTime / damageEffectTime);
+            damageImage.color = effectColor;
+
+            yield return null;
+        }
+
+        effectColor.a = 0f;
+        damageImage.color = effectColor;
+
+        damageEffectCoroutine = null;
     }
 
     IEnumerator DamageHeartRoutine(int previousHP, int newHP) //흔들고 회색하트로 바꾸기
